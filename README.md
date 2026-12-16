@@ -16,6 +16,16 @@ The pipeline reorganizes UAV wildfire imagery from two Roboflow Universe sources
 
 Stratified splitting is applied at **74% training**, **16% validation**, and **10% test**.
 
+### Sample Dataset Images
+
+| Sample 1 | Sample 2 | Sample 3 | Sample 4 |
+| :---: | :---: | :---: | :---: |
+| ![Sample 1](images/resim1.jpg) | ![Sample 2](images/resim2.jpg) | ![Sample 3](images/resim3.jpg) | ![Sample 4](images/resim4.jpg) |
+
+| Sample 5 | Sample 6 | Sample 7 | Sample 8 |
+| :---: | :---: | :---: | :---: |
+| ![Sample 5](images/resim5.jpg) | ![Sample 6](images/resim6.jpg) | ![Sample 7](images/resim7.jpg) | ![Sample 8](images/resim8.jpg) |
+
 ## Methodology & Feature Engineering
 
 1. **Sliding Window Patching:** Candidate regions are scanned using a **$128 \times 128$ pixel** window with a **12-pixel stride**.
@@ -64,5 +74,4 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 - **Peak Throughput:** **193.66 FPS** (**5.16 ms** inference latency) on uniform/optimized backgrounds
 - **Complex & Active Scenes:** Sliding window 6D feature computation lowers throughput to **0.28 FPS** in complex snow scenes and **0.08 FPS** during active wildfire scenarios
 - **Optimization Note:** Pre-filtering with a Region of Interest (ROI) step or frame resizing is recommended before full sliding-window execution in dense scenes
-
 
