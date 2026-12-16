@@ -65,8 +65,4 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 - **Complex & Active Scenes:** Sliding window 6D feature computation lowers throughput to **0.28 FPS** in complex snow scenes and **0.08 FPS** during active wildfire scenarios
 - **Optimization Note:** Pre-filtering with a Region of Interest (ROI) step or frame resizing is recommended before full sliding-window execution in dense scenes
 
-## Repository Usage
 
-```bash
-git clone [https://github.com/ebrarodbkk/IMAGE-ANALYSIS.git](https://github.com/ebrarodbkk/IMAGE-ANALYSIS.git)
-cd IMAGE-ANALYSIS
