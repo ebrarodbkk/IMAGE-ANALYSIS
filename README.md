@@ -20,11 +20,11 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 
 | Sample 1 | Sample 2 | Sample 3 | Sample 4 |
 | :---: | :---: | :---: | :---: |
-| ![Sample 1](images/resim1.jpg) | ![Sample 2](images/resim2.jpg) | ![Sample 3](images/resim3.jpg) | ![Sample 4](images/resim4.jpg) |
+| ![Sample 1](Resim1.jpg) | ![Sample 2](Resim2.jpg) | ![Sample 3](Resim3.jpg) | ![Sample 4](Resim4.jpg) |
 
 | Sample 5 | Sample 6 | Sample 7 | Sample 8 |
 | :---: | :---: | :---: | :---: |
-| ![Sample 5](images/resim5.jpg) | ![Sample 6](images/resim6.jpg) | ![Sample 7](images/resim7.jpg) | ![Sample 8](images/resim8.jpg) |
+| ![Sample 5](Resim5.jpg) | ![Sample 6](Resim6.jpg) | ![Sample 7](Resim7.jpg) | ![Sample 8](Resim8.jpg) |
 
 ## Methodology & Feature Engineering
 
