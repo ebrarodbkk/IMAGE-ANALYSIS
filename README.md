@@ -4,7 +4,7 @@ A machine learning pipeline for detecting wildfire smoke in Unmanned Aerial Vehi
 
 ## Overview & Motivation
 
-Color-only smoke detection in aerial imagery frequently triggers false alarms on bright or reflective surfaces (such as snow and water) and suffers from ambiguous boundaries. Because smoke plumes exhibit amorphous, irregular geometries with distinct edge and texture distributions compared to uniform backgrounds or structured foliage, this project combines structural edge statistics and multi-angle co-occurrence texture features to separate true smoke from challenging environmental mimics[cite: 1].
+Color-only smoke detection in aerial imagery frequently triggers false alarms on bright or reflective surfaces (such as snow and water) and suffers from ambiguous boundaries. Because smoke plumes exhibit amorphous, irregular geometries with distinct edge and texture distributions compared to uniform backgrounds or structured foliage, this project combines structural edge statistics and multi-angle co-occurrence texture features to separate true smoke from challenging environmental mimics.
 
 ## Dataset & Class Structure
 
@@ -12,9 +12,9 @@ The pipeline reorganizes UAV wildfire imagery from two Roboflow Universe sources
 
 - **Class 0 (Fire/Smoke):** UAV images containing visible fire or smoke patterns
 - **Class 1 (Background/Forest):** Normal forest regions without fire-related activity
-- **Class 2 (Confuser):** Visually misleading patterns including snow, water bodies, and fog[cite: 1]
+- **Class 2 (Confuser):** Visually misleading patterns including snow, water bodies, and fog
 
-Stratified splitting is applied at **74% training**, **16% validation**, and **10% test**[cite: 1].
+Stratified splitting is applied at **74% training**, **16% validation**, and **10% test**.
 
 ## Methodology & Feature Engineering
 
@@ -30,7 +30,7 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 4. **6D Feature Vector & Classification:**
    - **Random Forest:** Trained with `n_estimators=100`.
    - **Support Vector Machine (SVM):** Non-linear **RBF kernel** tuned via cross-validated grid search with `C=10` and `gamma=0.01`.
-5. **Post-Analysis:** Generates **error analysis heatmaps** and **contour drawings** on detected smoke regions[cite: 1].
+5. **Post-Analysis:** Generates **error analysis heatmaps** and **contour drawings** on detected smoke regions.
 
 ## Experimental Results
 
@@ -39,7 +39,7 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 | Model | Key Configuration | Overall Accuracy | Notes |
 | :--- | :--- | :---: | :--- |
 | **Random Forest** | `n_estimators=100` (6D features) | **91%** | Stronger false-positive reduction and Class 2 performance |
-| **SVM (RBF)** | `C=10`, `gamma=0.01` (6D features) | **84%** | Drops sharply on Class 2 confusers (Recall: `0.32`, F1: `0.41`) |[cite: 1]
+| **SVM (RBF)** | `C=10`, `gamma=0.01` (6D features) | **84%** | Drops sharply on Class 2 confusers (Recall: `0.32`, F1: `0.41`) |
 
 ### Per-Class Performance
 
@@ -49,7 +49,7 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 | :--- | :---: | :---: | :---: |
 | **Class 0 (Fire/Smoke)** | 0.94 | 0.97 | 0.96 |
 | **Class 1 (Background/Forest)** | 0.87 | 0.92 | 0.89 |
-| **Class 2 (Confuser)** | 0.82 | 0.61 | 0.70 | |[cite: 1]
+| **Class 2 (Confuser)** | 0.82 | 0.61 | 0.70 |
 
 #### Support Vector Machine (RBF)
 
@@ -57,13 +57,13 @@ Stratified splitting is applied at **74% training**, **16% validation**, and **1
 | :--- | :---: | :---: | :---: |
 | **Class 0 (Fire/Smoke)** | 0.92 | 0.96 | 0.94 |
 | **Class 1 (Background/Forest)** | 0.76 | 0.84 | 0.80 |
-| **Class 2 (Confuser)** | 0.57 | 0.32 | 0.41 | |[cite: 1]
+| **Class 2 (Confuser)** | 0.57 | 0.32 | 0.41 |
 
 ### Throughput & Latency
 
 - **Peak Throughput:** **193.66 FPS** (**5.16 ms** inference latency) on uniform/optimized backgrounds
 - **Complex & Active Scenes:** Sliding window 6D feature computation lowers throughput to **0.28 FPS** in complex snow scenes and **0.08 FPS** during active wildfire scenarios
-- **Optimization Note:** Pre-filtering with a Region of Interest (ROI) step or frame resizing is recommended before full sliding-window execution in dense scenes[cite: 1]
+- **Optimization Note:** Pre-filtering with a Region of Interest (ROI) step or frame resizing is recommended before full sliding-window execution in dense scenes
 
 ## Repository Usage
 
